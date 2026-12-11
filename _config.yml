@@ -1,0 +1,10 @@
+title: Proposta di tesi magistrale e progetto di dottorato
+lang: it
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: false
+  auto_ids: true
+  toc_levels: "2..3"
+exclude:
+  - README.md
