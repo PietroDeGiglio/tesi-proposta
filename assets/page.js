@@ -3,18 +3,6 @@
 (function () {
   var doc = document.querySelector('.doc');
 
-  // Titolo: la parte dopo i due punti diventa sottotitolo.
-  var h1 = doc.querySelector('h1');
-  var cut = h1 ? h1.textContent.indexOf(': ') : -1;
-  if (cut > 0) {
-    var text = h1.textContent;
-    var sub = document.createElement('span');
-    sub.className = 'subtitle';
-    sub.textContent = text.slice(cut + 2);
-    h1.textContent = text.slice(0, cut + 1) + ' ';
-    h1.appendChild(sub);
-  }
-
   // Tabelle: codici su una riga sola; su telefono ogni riga diventa una scheda.
   doc.querySelectorAll('table').forEach(function (table) {
     var labels = Array.from(table.querySelectorAll('thead th'), function (th) { return th.textContent.trim(); });
