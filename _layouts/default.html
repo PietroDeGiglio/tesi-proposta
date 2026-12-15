@@ -6,11 +6,17 @@
   <title>{{ page.title }}</title>
   <link rel="preload" href="{{ '/assets/fonts/atkinson-next-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+  {% if page.sedi %}<link rel="stylesheet" href="{{ '/assets/sedi.css' | relative_url }}">
+  <script src="{{ '/assets/sedi.js' | relative_url }}" defer></script>{% endif %}
   <script>document.documentElement.className = 'js';</script>
   <script src="{{ '/assets/page.js' | relative_url }}" defer></script>
 </head>
 <body>
   {% include tratto.html %}
+  <nav class="pagine" aria-label="Pagine">
+    <a href="{{ '/' | relative_url }}"{% unless page.sedi %} aria-current="page"{% endunless %}>La proposta</a>
+    <a href="{{ '/pubblicazioni.html' | relative_url }}"{% if page.sedi %} aria-current="page"{% endif %}>Dove pubblicare</a>
+  </nav>
   <div class="layout">
     <nav class="toc" aria-label="Indice"></nav>
     <main class="doc">

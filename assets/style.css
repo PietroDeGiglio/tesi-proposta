@@ -30,6 +30,12 @@ body { margin: 0; background: #fff; color: var(--ink); font: 400 1.0625rem/1.65 
   @keyframes write { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 }
 
+/* Collegamento tra le due pagine */
+.pagine { display: flex; gap: 28px; max-width: 1300px; margin: 0 auto; padding: 20px 32px 0; }
+.pagine a { padding: 6px 0; color: var(--quiet); text-decoration: none; }
+.pagine a:hover { color: var(--pen); text-decoration: underline; }
+.pagine a[aria-current] { color: var(--pen); font-weight: 680; border-bottom: 2px solid var(--pen); }
+
 /* Impianto */
 .layout { max-width: 1300px; margin: 0 auto; padding: 40px 32px 120px; }
 .doc { min-width: 0; }
@@ -95,7 +101,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 @media screen and (max-width: 1079px) {
   html { scroll-padding-top: 76px; }
-  .js .layout { padding-top: 0; }
+  .js .layout { padding-top: 12px; }
   .toc { position: sticky; top: 0; z-index: 2; margin: 0 -32px 36px; background: #fff; border-bottom: 1px solid var(--line); }
   .toc summary { display: flex; gap: 12px; padding: 14px 32px; cursor: pointer; color: var(--pen); white-space: nowrap; }
   .toc summary::before { content: ""; flex: none; width: 8px; height: 8px; margin: 4px 2px 0 0; border: solid var(--pen); border-width: 0 2px 2px 0; transform: rotate(45deg); }
@@ -109,6 +115,7 @@ img { display: block; max-width: 100%; height: auto; }
   .page-band { padding: 0 20px; margin-top: 8px; }
   .stroke-wide { display: none; }
   .stroke-narrow { display: block; margin: 0; }
+  .pagine { padding-inline: 20px; }
   .layout { padding: 32px 20px 80px; }
   .toc { margin: 0 -20px 28px; }
   .toc summary { padding-inline: 20px; }
@@ -134,7 +141,7 @@ img { display: block; max-width: 100%; height: auto; }
 @media print {
   @page { margin: 18mm 16mm; }
   body { font-size: 10.5pt; line-height: 1.5; }
-  .page-band, .toc { display: none; }
+  .page-band, .toc, .pagine { display: none; }
   .layout { max-width: none; padding: 0; }
   .doc > p, .doc > ul, .doc > ol { max-width: none; }
   h1 { font-size: 22pt; }
